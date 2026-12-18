@@ -152,7 +152,9 @@ dotfiles repo with a hardcoded monitor layout would require.
 - **Neovim** with LazyVim configuration
 - **Herdr** (terminal multiplexer) with tmux-style keybindings
 - **mise** for managing runtimes (Node.js, Python, Go, Rust, Zig) and CLI tools (neovim, gh, ghq, ripgrep, fd, bat, fzf, zoxide, eza, herdr)
-- **Claude Code** CLI (with `claude`/`cl` fish wrappers that run in auto permission mode)
+- **Claude Code** CLI (with `claude`/`cl` fish wrappers that run in auto permission mode), plus personal preferences merged into `~/.claude/settings.json` (keys set by other tools are kept)
+- **Ghostty** terminal config (TokyoNight Storm, cursor-trail shader)
+- **macOS apps** (macOS only): Karabiner-Elements, LinearMouse and AeroSpace config files, and CleanShot X / BetterCmdTab / LinearMouse preferences from `macos-defaults/`, merged into each app's defaults domain so license keys and window state are left alone
 - **Clipboard**: native tools locally, OSC 52 over SSH, win32yank on WSL
 - **Hyprland settings** (only applied when Hyprland is already installed): `hjkl` window navigation, natural scroll, fcitx5/hypridle autostart
 - **Windows key remapping** (Windows only): left Windows key and caps lock both act as left Ctrl, written straight into the keyboard driver

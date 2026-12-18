@@ -3,6 +3,10 @@ LICENSE
 .git
 .gitignore
 
+# Read by .chezmoiscripts/run_onchange_after_import-macos-defaults.sh.tmpl,
+# not files to place in the home directory.
+macos-defaults
+
 {{- if eq .chezmoi.os "windows" }}
 
 # Windows gets its applications from winget (plus pi from npm) and no dotfiles
@@ -12,6 +16,16 @@ LICENSE
 # merging a file, not a chezmoi-managed target.
 .config
 .config/**
+.claude
+.claude/**
+{{- end }}
+
+{{- if ne .chezmoi.os "darwin" }}
+
+# macOS-only apps (Karabiner-Elements, LinearMouse, AeroSpace).
+.config/karabiner
+.config/linearmouse
+.aerospace.toml
 {{- end }}
 
 {{- if not (lookPath "Hyprland") }}

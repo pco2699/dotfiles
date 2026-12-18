@@ -1,0 +1,38 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+#
+# Merge the app preferences in macos-defaults/<domain>.plist into each app's
+# defaults domain. Only the keys in those files are written: everything else
+# in the domain (license keys, window positions, update state) is left alone,
+# which `defaults import` would wipe. Quit an app before applying if you want
+# it to pick the values up without writing its old ones back on quit.
+#
+# Re-runs whenever one of the files changes:
+{{- range (glob (joinPath .chezmoi.sourceDir "macos-defaults/*.plist")) }}
+# {{ base . }} {{ include . | sha256sum }}
+{{- end }}
+
+set -euo pipefail
+
+merge_js='
+ObjC.import("Foundation");
+function run(argv) {
+  const [domain, path] = argv;
+  const src = $.NSDictionary.dictionaryWithContentsOfFile(path);
+  if (src.isNil()) throw new Error("cannot read " + path);
+  const defaults = $.NSUserDefaults.alloc.initWithSuiteName(domain);
+  const keys = src.allKeys;
+  for (let i = 0; i < keys.count; i++) {
+    const key = keys.objectAtIndex(i);
+    defaults.setObjectForKey(src.objectForKey(key), key);
+  }
+  defaults.synchronize;
+  return keys.count + " keys -> " + domain;
+}
+'
+
+for plist in {{ joinPath .chezmoi.sourceDir "macos-defaults" | quote }}/*.plist; do
+    domain=$(basename "$plist" .plist)
+    osascript -l JavaScript -e "$merge_js" "$domain" "$plist"
+done
+{{- end }}

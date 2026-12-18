@@ -1,0 +1,349 @@
+{
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
+  "schemes" : [
+    {
+      "buttons" : {
+        "mappings" : [
+          {
+            "outcomes" : {
+              "shortPress" : "missionControl"
+            },
+            "trigger" : {
+              "input" : {
+                "button" : 5
+              }
+            }
+          }
+        ]
+      },
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xb034",
+          "productName" : "MX Master 3S",
+          "serialNumber" : "298AC7E1",
+          "vendorID" : "0x46d"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 1.1943,
+        "speed" : 0.045
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 1
+        },
+        "reverse" : {
+          "vertical" : false
+        },
+        "speed" : {
+          "vertical" : 0
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x16",
+          "productName" : "HHKB-Studio1",
+          "vendorID" : "0x4fe"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 1.7034,
+        "disableAcceleration" : true,
+        "speed" : 0.1305
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 0.25
+        },
+        "reverse" : {
+          "vertical" : true
+        },
+        "speed" : {
+          "vertical" : 8
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x27da",
+          "productName" : "Karabiner DriverKit VirtualHIDPointing 1.7.0",
+          "serialNumber" : "pqrs.org:Karabiner-DriverKit-VirtualHIDPointing",
+          "vendorID" : "0x16c0"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 0.9,
+        "speed" : 0.1247
+      },
+      "scrolling" : {
+        "acceleration" : 1,
+        "distance" : 3,
+        "reverse" : {
+          "horizontal" : false
+        },
+        "speed" : 0
+      }
+    },
+    {
+      "buttons" : {
+        "mappings" : [
+          {
+            "outcomes" : {
+              "shortPress" : "none"
+            },
+            "trigger" : {
+              "input" : {
+                "button" : 2
+              }
+            }
+          }
+        ]
+      },
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x60ee",
+          "productName" : "TrackPoint Keyboard II",
+          "vendorID" : "0x17ef"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 7,
+        "speed" : 0.15
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 1
+        },
+        "reverse" : {
+          "vertical" : true
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xc548",
+          "productName" : "USB Receiver",
+          "vendorID" : "0x46d"
+        }
+      },
+      "logitech" : {
+        "highResolutionWheel" : true
+      },
+      "pointer" : {
+        "acceleration" : 0.7118,
+        "speed" : 0.041
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 1
+        },
+        "reverse" : {
+          "vertical" : false
+        }
+      }
+    },
+    {
+      "buttons" : {
+        "mappings" : [
+          {
+            "outcomes" : {
+              "press" : {
+                "action" : {
+                  "keyPress" : [
+                    "optionRight"
+                  ]
+                },
+                "behavior" : "hold"
+              }
+            },
+            "trigger" : {
+              "input" : {
+                "button" : {
+                  "controlID" : 195,
+                  "kind" : "logitechControl",
+                  "productID" : 45122,
+                  "serialNumber" : "B5C7A95F"
+                }
+              }
+            }
+          },
+          {
+            "outcomes" : {
+              "shortPress" : {
+                "keyPress" : [
+                  "enter"
+                ]
+              }
+            },
+            "trigger" : {
+              "input" : {
+                "button" : {
+                  "controlID" : 416,
+                  "kind" : "logitechControl",
+                  "productID" : 45122,
+                  "serialNumber" : "B5C7A95F"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xb042",
+          "serialNumber" : "B5C7A95F",
+          "vendorID" : "0x46d"
+        }
+      }
+    },
+    {
+      "if" : {
+        "app" : "com.apple.systempreferences",
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xc548",
+          "productName" : "USB Receiver",
+          "vendorID" : "0x46d"
+        }
+      },
+      "scrolling" : {
+        "reverse" : {
+          "vertical" : true
+        }
+      }
+    },
+    {
+      "buttons" : {
+        "universalBackForward" : false
+      },
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x932",
+          "productName" : "Microsoft Arc Mouse",
+          "vendorID" : "0x45e"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 0.7,
+        "speed" : 0.073
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 1.5
+        },
+        "reverse" : {
+          "vertical" : true
+        },
+        "speed" : {
+          "vertical" : 3
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x27da",
+          "productName" : "Karabiner DriverKit VirtualHIDPointing 1.8.0",
+          "serialNumber" : "pqrs.org:Karabiner-DriverKit-VirtualHIDPointing",
+          "vendorID" : "0x16c0"
+        }
+      },
+      "pointer" : {
+        "acceleration" : "unset",
+        "disableAcceleration" : false,
+        "redirectsToScroll" : false,
+        "speed" : "unset"
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 1
+        },
+        "reverse" : {
+          "vertical" : false
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x16",
+          "productName" : "HHKB-Studio",
+          "vendorID" : "0x4fe"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 4,
+        "speed" : 0.0239
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "horizontal" : 1,
+          "vertical" : 4
+        },
+        "reverse" : true,
+        "speed" : {
+          "vertical" : 0.45
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "trackpad",
+          "productID" : "0x5755",
+          "serialNumber" : "Clevetura device",
+          "vendorID" : "0x36f7"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 2.3019,
+        "speed" : 0.4806
+      },
+      "scrolling" : {
+        "speed" : {
+          "vertical" : 2.23
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "trackpad",
+          "productID" : "0x343",
+          "productName" : "Apple Internal Keyboard \/ Trackpad",
+          "vendorID" : "0x5ac"
+        }
+      },
+      "pointer" : {
+        "speed" : 0.069
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xb032",
+          "productName" : "Logi M650 B",
+          "serialNumber" : "A6CB4906",
+          "vendorID" : "0x46d"
+        }
+      },
+      "pointer" : {
+        "speed" : 0.094
+      }
+    }
+  ]
+}

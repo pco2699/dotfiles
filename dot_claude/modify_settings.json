@@ -1,0 +1,18 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Merge personal Claude Code preferences into ~/.claude/settings.json instead
+  of owning the whole file, so per-machine keys (plugins, permissions, hooks
+  added by other tools) survive. The keys below win over the existing file.
+*/ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $settings = setValueAtPath "alwaysThinkingEnabled" true $settings -}}
+{{- $settings = setValueAtPath "editorMode" "vim" $settings -}}
+{{- $settings = setValueAtPath "tui" "fullscreen" $settings -}}
+{{- $settings = setValueAtPath "model" "opus" $settings -}}
+{{- $settings = setValueAtPath "inputNeededNotifEnabled" false $settings -}}
+{{- $settings = setValueAtPath "extraKnownMarketplaces.i-have-adhd.source" (dict "source" "github" "repo" "ayghri/i-have-adhd") $settings -}}
+{{- $settings = setValueAtPath "enabledPlugins.i-have-adhd@i-have-adhd" true $settings -}}
+{{ toPrettyJson "  " $settings }}
