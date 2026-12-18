@@ -1,0 +1,57 @@
+# macOS system settings, applied with `defaults write` by
+# .chezmoiscripts/run_onchange_after_configure-macos.sh.tmpl.
+#
+# The script embeds a hash of this list, so editing an entry is enough to make
+# `chezmoi apply` re-apply it on every Mac. The script restarts the Dock and
+# Finder so their settings show at once; dark mode and tap-to-click take
+# effect at the next login.
+#
+# `type` is the `defaults write` value flag: bool, int, float or string.
+macos:
+  defaults:
+    - name: Auto-hide the Dock
+      domain: com.apple.dock
+      key: autohide
+      type: bool
+      value: true
+    - name: Dock on the left
+      domain: com.apple.dock
+      key: orientation
+      type: string
+      value: left
+    - name: Small Dock icons
+      domain: com.apple.dock
+      key: tilesize
+      type: int
+      value: 18
+    - name: Show all file extensions
+      domain: NSGlobalDomain
+      key: AppleShowAllExtensions
+      type: bool
+      value: true
+    - name: Finder path bar
+      domain: com.apple.finder
+      key: ShowPathbar
+      type: bool
+      value: true
+    - name: No autocorrect
+      domain: NSGlobalDomain
+      key: NSAutomaticSpellingCorrectionEnabled
+      type: bool
+      value: false
+    # Built-in and Bluetooth trackpads keep the setting in separate domains.
+    - name: Tap to click (built-in trackpad)
+      domain: com.apple.AppleMultitouchTrackpad
+      key: Clicking
+      type: bool
+      value: true
+    - name: Tap to click (Bluetooth trackpad)
+      domain: com.apple.driver.AppleBluetoothMultitouch.trackpad
+      key: Clicking
+      type: bool
+      value: true
+    - name: Dark mode
+      domain: NSGlobalDomain
+      key: AppleInterfaceStyle
+      type: string
+      value: Dark

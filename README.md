@@ -148,14 +148,15 @@ dotfiles repo with a hardcoded monitor layout would require.
 
 ## What's Included
 
-- **Fish shell** with plugins managed by fisher, greeting a system summary via fastfetch
+- **Fish shell** with plugins managed by fisher (pure prompt, fzf.fish), vi key bindings, git worktree helpers (`wt` via worktrunk, `gwt`, `wta`/`wtcd`/`wtl`/`wtr`), greeting a system summary via fastfetch
 - **Neovim** with LazyVim configuration
 - **Herdr** (terminal multiplexer) with tmux-style keybindings
-- **mise** for managing runtimes (Node.js, Python, Go, Rust, Zig) and CLI tools (neovim, gh, ghq, ripgrep, fd, bat, fzf, zoxide, eza, herdr)
+- **mise** for managing runtimes (Node.js, Python, Go, Rust, Zig) and CLI tools (neovim, gh, ghq, ripgrep, fd, bat, fzf, zoxide, eza, herdr, worktrunk)
 - **Claude Code** CLI (with a `cl` fish alias), plus personal preferences merged into `~/.claude/settings.json` (keys set by other tools are kept)
 - **Meta corp machines** (detected by `/opt/facebook`): the company-managed tools win - mise skips Claude Code and Python, the pi setup is left out, and `~/.gitconfig` is kept
 - **Ghostty** terminal config (TokyoNight Storm, cursor-trail shader)
 - **macOS apps** (macOS only): Karabiner-Elements, LinearMouse and AeroSpace config files, and CleanShot X / BetterCmdTab / LinearMouse preferences from `macos-defaults/`, merged into each app's defaults domain so license keys and window state are left alone
+- **macOS system settings** (macOS only, `.chezmoidata/macos.yaml`): Dock auto-hidden on the left at small size, file extensions and Finder path bar shown, autocorrect off, tap to click, dark mode
 - **Clipboard**: native tools locally, OSC 52 over SSH, win32yank on WSL
 - **Hyprland settings** (only applied when Hyprland is already installed): `hjkl` window navigation, natural scroll, fcitx5/hypridle autostart
 - **Windows key remapping** (Windows only): left Windows key and caps lock both act as left Ctrl, written straight into the keyboard driver

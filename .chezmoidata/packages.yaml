@@ -18,6 +18,7 @@ packages:
     - bettercmdtab
     - betterdisplay
     - ghostty
+    - font-hack-nerd-font
   # Windows applications, installed with winget by
   # .chezmoiscripts/run_onchange_after_install-packages.ps1.tmpl.
   #
