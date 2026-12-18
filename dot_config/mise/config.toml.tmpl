@@ -33,7 +33,11 @@ claude = "latest"
 # Language runtimes -- skipped on Codespaces/CI because compiling Python (and
 # friends) from source is too slow there.
 node = "latest"
+{{- /* Meta corp machines ship a managed python3 that company tooling relies
+       on; a mise python would shadow it on PATH, so skip it there. */ -}}
+{{- if not (stat "/opt/facebook") }}
 python = "latest"
+{{- end }}
 go = "latest"
 rust = "latest"
 zig = "latest"
