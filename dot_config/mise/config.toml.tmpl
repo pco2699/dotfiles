@@ -20,7 +20,11 @@ eza = "latest"
 # Older mise releases predate Herdr's short-name registry entry. The explicit
 # GitHub backend works on those releases as well as current ones.
 "github:herdrdev/herdr" = "latest"
+{{- /* Meta corp machines ship their own managed claude binary; a mise copy
+       would shadow it on PATH, so skip it there. */ -}}
+{{- if not (stat "/opt/facebook") }}
 claude = "latest"
+{{- end }}
 # not in mise's core registry; aqua backend resolves the GitHub release assets
 "aqua:fastfetch-cli/fastfetch" = "latest"
 

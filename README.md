@@ -153,6 +153,7 @@ dotfiles repo with a hardcoded monitor layout would require.
 - **Herdr** (terminal multiplexer) with tmux-style keybindings
 - **mise** for managing runtimes (Node.js, Python, Go, Rust, Zig) and CLI tools (neovim, gh, ghq, ripgrep, fd, bat, fzf, zoxide, eza, herdr)
 - **Claude Code** CLI (with `claude`/`cl` fish wrappers that run in auto permission mode), plus personal preferences merged into `~/.claude/settings.json` (keys set by other tools are kept)
+- **Meta corp machines** (detected by `/opt/facebook`): the company-managed tools win - mise skips Claude Code and Python, the `claude` wrapper and the pi setup are left out, and `~/.gitconfig` is kept
 - **Ghostty** terminal config (TokyoNight Storm, cursor-trail shader)
 - **macOS apps** (macOS only): Karabiner-Elements, LinearMouse and AeroSpace config files, and CleanShot X / BetterCmdTab / LinearMouse preferences from `macos-defaults/`, merged into each app's defaults domain so license keys and window state are left alone
 - **Clipboard**: native tools locally, OSC 52 over SSH, win32yank on WSL
