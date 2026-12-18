@@ -26,10 +26,14 @@ casks=(
     {{ . | quote }}
 {{- end }}
 )
-# brew no longer taps a third-party tap implicitly, so tap each one that a
-# <user>/<tap>/<cask> entry names before anything looks the cask up.
+# brew neither taps a third-party tap implicitly nor loads casks from one it
+# has not been told to trust, so tap and trust each tap that a
+# <user>/<tap>/<cask> entry names before anything looks the cask up. Listing
+# a cask from a tap in packages.yaml is the decision to trust that tap.
 for cask in "${casks[@]}"; do
-    case "$cask" in */*/*) brew tap "${cask%/*}" ;; esac
+    case "$cask" in
+        */*/*) brew tap "${cask%/*}" && brew trust "${cask%/*}" ;;
+    esac
 done
 if [ "$CODESPACES" = true ]; then
     brew info --cask "${casks[@]}" >/dev/null
