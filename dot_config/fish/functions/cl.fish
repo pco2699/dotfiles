@@ -1,3 +1,3 @@
-function cl --wraps claude --description 'alias for claude in auto permission mode'
+function cl --wraps claude --description 'alias for claude'
     claude $argv
 end

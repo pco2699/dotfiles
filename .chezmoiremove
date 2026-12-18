@@ -6,3 +6,7 @@
 {{- if and (ne .chezmoi.os "windows") (not (stat "/opt/facebook")) }}
 .gitconfig
 {{- end }}
+
+{{- /* Claude Code now starts in auto permission mode by default, so the fish
+       wrapper that forced it was dropped; remove it where it was installed. */}}
+.config/fish/functions/claude.fish

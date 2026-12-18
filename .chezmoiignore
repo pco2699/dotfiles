@@ -36,10 +36,3 @@ macos-defaults
 # picks the config up on its next `chezmoi apply` with no extra step.
 .config/hypr
 {{- end }}
-
-{{- if stat "/opt/facebook" }}
-
-# Meta corp machine: claude is the company-managed build with its own
-# permission policy, so don't wrap it to force auto permission mode.
-.config/fish/functions/claude.fish
-{{- end }}
