@@ -3,8 +3,13 @@
 	email = aenkun@gmail.com
 [ghq]
 	root = ~/.ghq
+{{- /* Meta corp machines route GitHub SSH through the company proxy and
+       certificate, which can't push to personal repos; they keep HTTPS
+       (authenticated by gh) for pushes instead. */}}
+{{- if not (stat "/opt/facebook") }}
 [url "git@github.com:"]
 	pushInsteadOf = https://github.com/
+{{- end }}
 [init]
 	defaultBranch = main
 [push]
