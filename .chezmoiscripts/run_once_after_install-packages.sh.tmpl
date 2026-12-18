@@ -18,6 +18,38 @@ brew install mise
 # eza has no macOS release binaries, so mise can't install it on darwin
 brew install eza
 
+# Desktop applications from .chezmoidata/packages.yaml (brew_cask). CI only
+# checks that every cask resolves, since installing GUI apps there (and
+# Karabiner's system extension) is slow and needs a logged-in user.
+casks=(
+{{- range .packages.brew_cask }}
+    {{ . | quote }}
+{{- end }}
+)
+# brew neither taps a third-party tap implicitly nor loads casks from one it
+# has not been told to trust, so tap and trust each tap that a
+# <user>/<tap>/<cask> entry names before anything looks the cask up. Listing
+# a cask from a tap in packages.yaml is the decision to trust that tap.
+for cask in "${casks[@]}"; do
+    case "$cask" in
+        */*/*) brew tap "${cask%/*}" && brew trust "${cask%/*}" ;;
+    esac
+done
+if [ "$CODESPACES" = true ]; then
+    brew info --cask "${casks[@]}" >/dev/null
+else
+    # One at a time, so an app already installed by hand (brew refuses to
+    # overwrite it) is reported without stopping the rest of the setup.
+    failed_casks=()
+    for cask in "${casks[@]}"; do
+        brew install --cask "$cask" || failed_casks+=("$cask")
+    done
+    if [ ${#failed_casks[@]} -gt 0 ]; then
+        echo "WARNING: brew could not install: ${failed_casks[*]}"
+        echo "         (already installed outside brew? 'brew install --cask --adopt <cask>' takes it over)"
+    fi
+fi
+
 {{- else if eq .osid "linux-ubuntu" }}
 # Ubuntu
 sudo apt-add-repository -y ppa:fish-shell/release-4
