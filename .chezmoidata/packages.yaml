@@ -1,11 +1,30 @@
-# Windows applications, installed with winget by
-# .chezmoiscripts/run_onchange_after_install-packages.ps1.tmpl.
-#
-# The script embeds a hash of this list, so adding or removing an entry here is
-# enough to make `chezmoi apply` re-run the installer on every Windows machine.
-# IDs are exact winget identifiers from the community `winget` source; look one
-# up with `winget search <name>`.
+# Desktop applications for Windows (winget/msstore) and macOS (brew casks).
 packages:
+  # macOS applications, installed as Homebrew casks by
+  # .chezmoiscripts/run_once_after_install-packages.sh.tmpl.
+  #
+  # The cask list is rendered into that script, so adding or removing an entry
+  # here changes its contents and makes `chezmoi apply` run it again on every
+  # Mac (Linux machines render none of it and are unaffected). Look a token up
+  # with `brew search --cask <name>`; a cask from a third-party tap is written
+  # as <user>/<tap>/<cask> and brew taps it automatically.
+  brew_cask:
+    - karabiner-elements
+    - raycast
+    - linearmouse
+    - crmne/tap/spotifast
+    - cleanshot
+    - nikitabobko/tap/aerospace
+    - bettercmdtab
+    - betterdisplay
+    - ghostty
+  # Windows applications, installed with winget by
+  # .chezmoiscripts/run_onchange_after_install-packages.ps1.tmpl.
+  #
+  # The script embeds a hash of this list, so adding or removing an entry here
+  # is enough to make `chezmoi apply` re-run the installer on every Windows
+  # machine. IDs are exact winget identifiers from the community `winget`
+  # source; look one up with `winget search <name>`.
   winget:
     - Microsoft.VisualStudioCode
     - Microsoft.WindowsTerminal
