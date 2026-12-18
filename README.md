@@ -148,7 +148,7 @@ dotfiles repo with a hardcoded monitor layout would require.
 
 ## What's Included
 
-- **Fish shell** with plugins managed by fisher (pure prompt, fzf.fish), vi key bindings, git worktree helpers (`wt` via worktrunk, `gwt`, `wta`/`wtcd`/`wtl`/`wtr`), greeting a system summary via fastfetch
+- **Fish shell** with plugins managed by fisher (pure prompt, fzf.fish), vi key bindings, git worktree helpers (`wt` via worktrunk, `wta`/`wtcd`/`wtl`/`wtr`), greeting a system summary via fastfetch
 - **Neovim** with LazyVim configuration
 - **Herdr** (terminal multiplexer) with tmux-style keybindings
 - **mise** for managing runtimes (Node.js, Python, Go, Rust, Zig) and CLI tools (neovim, gh, ghq, ripgrep, fd, bat, fzf, zoxide, eza, herdr, worktrunk)
