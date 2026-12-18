@@ -12,6 +12,24 @@ echo "Installing packages for {{ .chezmoi.os }} ({{ .osid }})..."
 
 {{- if eq .chezmoi.os "darwin" }}
 # macOS (Homebrew)
+# A fresh Mac has no Homebrew, and a shell started before it was installed
+# lacks it on PATH, so look in both standard prefixes (Apple silicon, Intel)
+# before installing it. The official installer asks for confirmation and the
+# sudo password when run from a terminal, and runs unattended under CI.
+load_brew() {
+    for prefix in /opt/homebrew /usr/local; do
+        if [ -x "$prefix/bin/brew" ]; then
+            eval "$("$prefix/bin/brew" shellenv)"
+            return 0
+        fi
+    done
+    return 1
+}
+if ! load_brew; then
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    load_brew
+fi
+
 brew update
 brew install fish
 brew install mise
