@@ -33,6 +33,9 @@ if status is-interactive
     alias grep='rg'
     alias less='bat --paging=always'
     alias find='fd'
+    alias la='eza -la --group-directories-first --icons --git'
+    alias ltr='eza -lah --icons --git --sort=modified'
+    alias glog='git log --oneline --decorate --graph --all'
 
     # WSL: open links in the Windows default browser via explorer.exe (no extra
     # package needed - WSL puts Windows binaries on PATH automatically)
