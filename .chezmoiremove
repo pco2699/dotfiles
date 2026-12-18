@@ -1,5 +1,12 @@
 {{- /* On Windows ~/.gitconfig is Git for Windows' real config and this
-       repository ships no replacement for it, so leave it alone there. */ -}}
-{{- if ne .chezmoi.os "windows" }}
+       repository ships no replacement for it, so leave it alone there.
+       On Meta corp machines it holds the work identity and company git
+       settings; git reads it after ~/.config/git/config, so keeping it
+       lets those win over the personal ones. */ -}}
+{{- if and (ne .chezmoi.os "windows") (not (stat "/opt/facebook")) }}
 .gitconfig
 {{- end }}
+
+{{- /* Claude Code now starts in auto permission mode by default, so the fish
+       wrapper that forced it was dropped; remove it where it was installed. */}}
+.config/fish/functions/claude.fish

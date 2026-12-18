@@ -1,4 +1,7 @@
-{{- if ne .chezmoi.os "windows" -}}
+{{- /* Skipped on Meta corp machines: they ship a managed pi wired to the
+       company AI gateway, and the harness settings would point it at an
+       outside provider instead. */ -}}
+{{- if and (ne .chezmoi.os "windows") (not (stat "/opt/facebook")) -}}
 #!/bin/bash
 
 # Sets up the pi coding agent by running setup.sh from pco2699/pco-pi-harness,
