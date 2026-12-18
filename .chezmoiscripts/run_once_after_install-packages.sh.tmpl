@@ -26,6 +26,11 @@ casks=(
     {{ . | quote }}
 {{- end }}
 )
+# brew no longer taps a third-party tap implicitly, so tap each one that a
+# <user>/<tap>/<cask> entry names before anything looks the cask up.
+for cask in "${casks[@]}"; do
+    case "$cask" in */*/*) brew tap "${cask%/*}" ;; esac
+done
 if [ "$CODESPACES" = true ]; then
     brew info --cask "${casks[@]}" >/dev/null
 else
