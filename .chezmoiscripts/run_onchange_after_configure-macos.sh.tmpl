@@ -1,0 +1,19 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+#
+# Applies the macOS system settings declared in .chezmoidata/macos.yaml.
+#
+# The hash below changes whenever the settings list does, which is what makes
+# run_onchange_ re-run the script. Do not remove it.
+# macos.defaults: {{ .macos.defaults | toJson | sha256sum }}
+
+set -euo pipefail
+{{ range .macos.defaults }}
+# {{ .name }}
+defaults write {{ .domain | quote }} {{ .key | quote }} -{{ .type }} {{ .value | toString | quote }}
+{{- end }}
+
+# Dock and Finder read their settings at launch; restart them so the changes
+# show now. Both relaunch on their own.
+killall Dock Finder 2>/dev/null || true
+{{- end }}
