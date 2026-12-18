@@ -1,3 +1,12 @@
+# Homebrew (macOS). Neither prefix is on a fresh Mac's default PATH; Apple
+# silicon installs to /opt/homebrew, Intel to /usr/local.
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew
+    if test -x $brew
+        $brew shellenv fish | source
+        break
+    end
+end
+
 fish_add_path -g ~/.local/bin ~/.cargo/bin
 
 set -gx XDG_CONFIG_HOME ~/.config

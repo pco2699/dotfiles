@@ -6,7 +6,7 @@ Managed with [chezmoi](https://chezmoi.io) for easy dotfiles management across m
 
 ## Supported Platforms
 
-- macOS (via Homebrew; desktop apps as casks from `.chezmoidata/packages.yaml`)
+- macOS (via Homebrew, installed first if missing; desktop apps as casks from `.chezmoidata/packages.yaml`)
 - Ubuntu/Debian (apt)
 - Fedora (dnf)
 - Arch Linux/CachyOS (pacman)
