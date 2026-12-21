@@ -73,6 +73,17 @@ else
         echo "         (already installed outside brew? 'brew install --cask --adopt <cask>' takes it over)"
     fi
 fi
+{{- if not (stat "/opt/facebook") }}
+
+# Meta's Muse app (not on corp machines). Homebrew disabled its `muse` cask
+# because Meta serves the .dmg only from an expiring signed URL that the
+# download page builds with JavaScript, so open that page for a one-time
+# manual install. Muse updates itself after that.
+if [ "$CODESPACES" != true ] && [ ! -d /Applications/Muse.app ]; then
+    echo "Muse is not installed: download it from https://ai.meta.com/muse/download/"
+    open https://ai.meta.com/muse/download/ || true
+fi
+{{- end }}
 
 {{- else if eq .osid "linux-ubuntu" }}
 # Ubuntu

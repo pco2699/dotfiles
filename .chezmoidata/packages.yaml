@@ -27,6 +27,10 @@ packages:
     # The standalone Tailscale app (the cask formerly called `tailscale`).
     # Signing in to a tailnet is done once by hand from its menu bar icon.
     - tailscale-app
+    # Claude desktop app. Meta's Muse is wanted here too, but its `muse`
+    # cask is disabled (Meta serves the .dmg only from an expiring signed
+    # URL), so the install script opens its download page instead.
+    - claude
   # Windows applications, installed with winget by
   # .chezmoiscripts/run_onchange_after_install-packages.ps1.tmpl.
   #
