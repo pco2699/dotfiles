@@ -21,6 +21,7 @@ packages:
     - font-hack-nerd-font
     # In Homebrew's main cask repo, so no tap is needed.
     - brave-origin
+    - obsidian
   # Like brew_cask, but left out on Meta corp machines (detected by
   # /opt/facebook), which ship their own company-managed network setup.
   brew_cask_personal:
