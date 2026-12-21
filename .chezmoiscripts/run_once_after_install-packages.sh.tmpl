@@ -36,12 +36,18 @@ brew install mise
 # eza has no macOS release binaries, so mise can't install it on darwin
 brew install eza
 
-# Desktop applications from .chezmoidata/packages.yaml (brew_cask). CI only
+# Desktop applications from .chezmoidata/packages.yaml (brew_cask, plus
+# brew_cask_personal on machines that are not Meta corp ones). CI only
 # checks that every cask resolves, since installing GUI apps there (and
 # Karabiner's system extension) is slow and needs a logged-in user.
 casks=(
 {{- range .packages.brew_cask }}
     {{ . | quote }}
+{{- end }}
+{{- if not (stat "/opt/facebook") }}
+{{-   range .packages.brew_cask_personal }}
+    {{ . | quote }}
+{{-   end }}
 {{- end }}
 )
 # brew neither taps a third-party tap implicitly nor loads casks from one it

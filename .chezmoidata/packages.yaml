@@ -19,6 +19,14 @@ packages:
     - betterdisplay
     - ghostty
     - font-hack-nerd-font
+    # In Homebrew's main cask repo, so no tap is needed.
+    - brave-origin
+  # Like brew_cask, but left out on Meta corp machines (detected by
+  # /opt/facebook), which ship their own company-managed network setup.
+  brew_cask_personal:
+    # The standalone Tailscale app (the cask formerly called `tailscale`).
+    # Signing in to a tailnet is done once by hand from its menu bar icon.
+    - tailscale-app
   # Windows applications, installed with winget by
   # .chezmoiscripts/run_onchange_after_install-packages.ps1.tmpl.
   #
