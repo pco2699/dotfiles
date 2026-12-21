@@ -2,6 +2,15 @@ theme = TokyoNight Storm
 background-opacity = 0.85
 font-size = 13
 shell-integration = fish
+{{- if eq .chezmoi.os "darwin" }}
+{{-   if eq .chezmoi.arch "arm64" }}
+command = /opt/homebrew/bin/fish
+{{-   else }}
+command = /usr/local/bin/fish
+{{-   end }}
+{{- else }}
+command = /usr/bin/fish
+{{- end }}
 term = xterm-256color
 
 custom-shader = {{ .chezmoi.homeDir }}/.config/ghostty/shaders/cursor_trail.glsl
