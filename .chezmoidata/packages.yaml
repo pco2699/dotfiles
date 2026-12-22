@@ -32,6 +32,7 @@ packages:
     # cask is disabled (Meta serves the .dmg only from an expiring signed
     # URL), so the install script opens its download page instead.
     - claude
+    - google-drive
   # Windows applications, installed with winget by
   # .chezmoiscripts/run_onchange_after_install-packages.ps1.tmpl.
   #
